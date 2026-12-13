@@ -1,0 +1,195 @@
+:root {
+  color-scheme: dark;
+  --bg: #100b1a;
+  --panel: #1a1226;
+  --panel-2: #231832;
+  --line: #3a2a50;
+  --muted: #a898ba;
+  --text: #f3edfb;
+  --accent: #c19aff;
+  --accent-strong: #a477ed;
+  --blue: #c3adff;
+  --shadow: 0 20px 60px #080510a8;
+}
+
+body {
+  background: radial-gradient(ellipse at 74% -6%, #392052 0, transparent 37%), var(--bg);
+}
+
+.topbar,
+footer {
+  border-color: #b28be51c;
+}
+
+.brand strong {
+  color: #decaff;
+  font: 800 17px Manrope, system-ui, sans-serif;
+  letter-spacing: .015em;
+}
+
+.hero h1 span {
+  color: #c9b3e8;
+}
+
+.hero-art .orbit {
+  border-color: #c19aff38;
+}
+
+.cube {
+  background: linear-gradient(135deg, #c19aff, #8151c5);
+  box-shadow: 0 0 50px #a477ed55, 0 20px 30px #0005;
+}
+
+.cube:before,
+.cube:after {
+  background: #7548b0;
+}
+
+.spark,
+.secure-note,
+.step,
+.button-full span,
+.text-button,
+.lock-icon {
+  color: #c19aff;
+}
+
+.step {
+  border-color: #c19aff42;
+  background: #c19aff12;
+}
+
+.card {
+  background: linear-gradient(145deg, #1d142a, #171020);
+  border-color: #c19aff18;
+}
+
+.field input,
+.field select {
+  background-color: #120d1b;
+  border-color: #49365f;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #aa7be9;
+  box-shadow: 0 0 0 3px #aa7be922;
+}
+
+.toggle-ui {
+  background: #49365f;
+}
+
+.tls-toggle input:checked + .toggle-ui {
+  background: #8759c5;
+}
+
+.button-primary {
+  background: #9c70df;
+  color: #fff;
+  box-shadow: 0 7px 20px #9c70df2a;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #b18bea;
+}
+
+.button-secondary {
+  background: #2a1e3a;
+  border-color: #49365f;
+}
+
+.button-secondary:hover:not(:disabled):not(.disabled) {
+  border-color: #aa7be9;
+  color: #e0caff;
+}
+
+.drop-zone {
+  background: linear-gradient(135deg, #20152f, #191225);
+  border-color: #5a4374;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: #b18bea;
+  background: #281a3b;
+}
+
+.upload-icon,
+.file-type {
+  background: #9c70df1c;
+  color: #c19aff;
+}
+
+.progress-track {
+  background: #100b18;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #8759c5, #c19aff);
+}
+
+.status-badge.active i {
+  background: #bd91ff;
+  box-shadow: 0 0 0 3px #bd91ff2b;
+}
+
+.status-badge.done i,
+.progress-stats div:first-child strong,
+.file-state,
+.log-dot {
+  color: #c19aff;
+}
+
+.status-badge.done i,
+.log-dot {
+  background: #a477ed;
+}
+
+.progress-stats div:first-child strong {
+  color: #c19aff;
+}
+
+.dashboard-link {
+  color: #d3baff;
+  border-color: #a477ed30;
+  background: #a477ed0d;
+}
+
+.dashboard-link:hover {
+  border-color: #a477ed70;
+  background: #a477ed18;
+}
+
+.hint-box {
+  border-color: #a477ed30;
+  background: #a477ed12;
+}
+
+.hint-icon,
+.hint-box code,
+.manual-steps code {
+  color: #c19aff;
+}
+
+.hint-icon {
+  border-color: #c19aff58;
+}
+
+.empty-log span {
+  color: #b18bea;
+}
+
+.toast {
+  background: #241933;
+  border-color: #4a3761;
+}
+
+.toast.success {
+  border-color: #8159ad;
+}
+
+.confirm-dialog {
+  background: #1d142a;
+  border-color: #4a3761;
+}

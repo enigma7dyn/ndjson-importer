@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1a">
+  <title>BIG DATA компаниясы — импорт NDJSON</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/purple.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+	<header class="topbar">
+	  <a class="brand" href="#" aria-label="BIG DATA компаниясы">
+		<strong>BIG DATA компаниясы</strong>
+	  </a>
+	</header>
+
+	<main>
+	  <section class="hero">
+		<div>
+		  <h1>Привет<br><span></span></h1>
+		  
+		</div>
+		<div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="cube"><i></i><i></i><i></i></div><span class="spark spark-a">✦</span><span class="spark spark-b">·</span></div>
+	  </section>
+
+	  <section class="workspace">
+		<div class="main-column">
+		  <article class="card connection-card">
+			<div class="section-heading"><div><span class="step">01</span><h2>Подключение</h2></div><span class="secure-note"><span>◆</span> TLS-защита включена</span></div>
+			<div class="form-grid">
+			  <label class="field field-wide"><span>Elasticsearch URL</span><div class="input-wrap"><span class="input-icon">↗</span><input id="es-url" type="url" autocomplete="url" placeholder="http://localhost:9200"></div><small>Автозаполнено для локального Elasticsearch</small></label>
+			  <label class="field"><span>Имя индекса</span><div class="input-wrap"><span class="input-icon">▦</span><input id="index-name" type="text" placeholder="traffic-data" autocomplete="off"></div><small>Если в существующем индексе уже конфликтуют типы полей, укажите новое имя индекса.</small></label>
+			  <label class="field"><span>Авторизация</span><select id="auth-mode"><option value="none">Без авторизации</option><option value="basic">Логин и пароль</option><option value="api_key">API key</option></select></label>
+			  <div id="auth-fields" class="field field-wide auth-fields"></div>
+			  <label class="field field-wide tls-toggle"><input id="verify-tls" type="checkbox"><span class="toggle-ui"></span><span>Проверять TLS-сертификат <small>Рекомендуется для HTTPS-подключений</small></span></label>
+			  <label class="field batch-field"><span>Размер Bulk-пакета</span><div class="input-wrap"><span class="input-icon">#</span><input id="batch-size" type="number" min="1" max="5000" step="1" value="200"></div></label>
+			  <div class="field check-field"><span>&nbsp;</span><button class="button button-secondary" id="check-button"><span>◉</span> Проверить подключение</button></div>
+			</div>
+		  </article>
+
+		  <article class="card files-card">
+			<div class="section-heading"><div><span class="step">02</span><h2>Файлы для импорта</h2></div><span class="file-count" id="file-count">0 файлов</span></div>
+			<div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Добавить NDJSON-файлы">
+			  <input id="file-input" type="file" accept=".ndjson,application/x-ndjson" multiple hidden>
+			  <div class="upload-icon"><span>↑</span></div>
+			  <strong>Перетащите файлы сюда</strong>
+			  <p>или <button class="text-button" id="browse-button" type="button">выберите на компьютере</button></p>
+			  <small>Формат .ndjson · Файлы читаются и отправляются частями</small>
+			</div>
+			<div id="upload-progress-wrap" class="upload-progress-wrap hidden"><div class="upload-progress-label"><span id="upload-progress-text">Передача файлов…</span><span id="upload-progress-value">0%</span></div><div class="progress-track"><div class="progress-fill" id="upload-progress-fill"></div></div></div>
+			<div class="file-list" id="file-list"></div>
+			<div class="file-actions"><button class="button button-primary" id="upload-button"><span>↑</span> Начать импорт</button><button class="button button-quiet" id="remove-files-button" disabled>Очистить список</button></div>
+		  </article>
+
+		  <article class="card progress-card">
+			<div class="section-heading"><div><span class="step">03</span><h2>Выполнение</h2></div><span class="status-badge" id="status-badge"><i></i><span id="status-text">Ожидает запуска</span></span></div>
+			<div class="progress-stats"><div><strong id="success-count">0</strong><span>успешно</span></div><div><strong id="error-count">0</strong><span>ошибок</span></div><div class="progress-percent"><strong id="progress-percent">0%</strong><span>обработано</span></div></div>
+			<div class="progress-track overall-track"><div class="progress-fill" id="overall-progress"></div></div>
+			<div class="current-file" id="current-file">Добавьте файлы, чтобы начать импорт</div>
+			<div class="run-actions"><button class="button button-danger" id="cancel-button" disabled>Отменить загрузку</button><div class="report-actions"><a class="button button-secondary disabled" id="open-report" href="/api/report" target="_blank" rel="noopener">Открыть отчёт</a><a class="button button-secondary disabled" id="download-report" href="/api/report?download=1">Скачать CSV</a></div></div>
+		  </article>
+		</div>
+
+		<aside class="side-column">
+		  <article class="card kibana-card">
+			<div class="section-heading"><div><span class="step">04</span><h2>Data View</h2></div><span class="optional-tag">необязательно</span></div>
+			<p class="card-description">Импорт отправляет данные в Elasticsearch. Kibana нужна, чтобы смотреть их в Discover.</p>
+			<label class="field"><span>Адрес Kibana</span><div class="input-wrap"><span class="input-icon">↗</span><input id="kibana-url" type="url" placeholder="http://localhost:5601"></div><small>Автозаполнено для локальной Kibana</small></label>
+			<label class="field"><span>Шаблон индекса</span><div class="input-wrap"><span class="input-icon">▦</span><input id="data-view-pattern" type="text" placeholder="traffic-data*"></div></label>
+			<button class="button button-secondary button-full" id="create-view-button">Создать Data View <span>→</span></button>
+			<button class="button button-primary button-full dashboard-button" id="create-dashboard-button">Создать два готовых дашборда <span>✦</span></button>
+			<div class="hint-box"><span class="hint-icon">i</span><p>После импорта выберите в <b>Discover</b> Data View с шаблоном, например <code>traffic-data*</code>. Временное поле — <code>@timestamp</code>, созданное из <code>fetchedTime</code>; исходное поле сохраняется.</p></div>
+			<div class="dashboard-links" id="dashboard-links"></div>
+			<details class="manual-steps"><summary>Создать Data View вручную</summary><ol><li>В Kibana откройте Stack Management → Data Views.</li><li>Создайте шаблон, например <code>traffic-data*</code>.</li><li>Выберите временное поле <code>@timestamp</code>.</li><li>Откройте Discover и выберите новый Data View.</li></ol></details>
+		  </article>
+
+		  <article class="card activity-card"><div class="section-heading"><div><h2>Журнал событий</h2></div><button id="clear-log" class="text-button">Очистить</button></div><div class="activity-feed" id="activity-feed"><div class="empty-log"><span>✦</span><p>Здесь появятся события импорта</p></div></div></article>
+		  <div class="footer-note"><span class="lock-icon">▣</span><span>Учётные данные не сохраняются.<br>Исходные файлы не изменяются.</span></div>
+		</aside>
+	  </section>
+	</main>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>
